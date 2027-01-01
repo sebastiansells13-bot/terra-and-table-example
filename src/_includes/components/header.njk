@@ -2,11 +2,12 @@
   <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between flex-wrap gap-4">
     <a href="/" class="font-display text-xl font-bold text-moss-700">{{ business.name or metadata.title }}</a>
     <nav aria-label="Primary">
-      <ul class="flex gap-6 list-none m-0 p-0 flex-wrap">
+      <ul class="flex gap-x-6 gap-y-2 list-none m-0 p-0 flex-wrap">
         {% for item in navigation %}
         <li>
           <a href="{{ item.url }}"
-             class="font-semibold text-moss-700 hover:text-clay-500 no-underline {% if page.url == item.url %}text-clay-500 border-b-2 border-clay-500{% endif %}">
+             class="font-semibold hover:text-clay-700 no-underline {% if page.url == item.url %}text-clay-700 border-b-2 border-clay-500{% else %}text-moss-700{% endif %}"
+             {%- if page.url == item.url %} aria-current="page"{% endif %}>
             {{ item.text }}
           </a>
         </li>

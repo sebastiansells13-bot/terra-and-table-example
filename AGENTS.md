@@ -10,7 +10,8 @@ with a different styling approach. Keep it up to date as the site changes.
   writes generated pages to `dev/`, cleans `dev/` and `docs/` on startup and shutdown)
 - **Build**: `npm run build` (cleans output, builds the Eleventy site into `docs/`)
 - **CI build**: `npm run build:ci` (GitHub Actions only — runs `npm run build`, then
-  `scripts/optimize-media.mjs`, which no-ops here since this site has no raster images)
+  `scripts/optimize-media.mjs`, which has little to do here: the only raster image is
+  `img/social-card.jpg`, the link-preview image)
 
 ## Architecture
 

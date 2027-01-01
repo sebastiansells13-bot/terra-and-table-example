@@ -22,3 +22,9 @@
 .bob {
   animation: gentle-bob 3.5s ease-in-out infinite;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .bob {
+    animation: none;
+  }
+}

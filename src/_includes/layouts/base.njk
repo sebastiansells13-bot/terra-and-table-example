@@ -1,10 +1,21 @@
+{%- set origin = "https://sebastiansells13-bot.github.io" -%}
+{%- set siteName = business.name or metadata.title -%}
+{%- set pageDescription = description or business.tagline or metadata.description -%}
 <!doctype html>
 <html lang="{{ metadata.language }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} · {% endif %}{{ business.name or metadata.title }}</title>
-  <meta name="description" content="{{ description or business.tagline or metadata.description }}">
+  <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ siteName }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  {% if page.url != "/404.html" %}<link rel="canonical" href="{{ origin }}{{ page.url | url }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ siteName }}">
+  <meta property="og:title" content="{{ title if title and page.url != "/" else siteName }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ origin }}{{ page.url | url }}">
+  <meta property="og:image" content="{{ origin }}{{ (image or metadata.socialImage) | url }}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -17,7 +28,7 @@
         extend: {
           colors: {
             moss: { 50: "#f4f7ed", 100: "#e6edd6", 300: "#b7cc85", 500: "#7a9a3f", 600: "#5f7a2f", 700: "#3f6212", 900: "#28400c" },
-            clay: { 100: "#fbead9", 300: "#f0c290", 500: "#df9a4e" },
+            clay: { 100: "#fbead9", 300: "#f0c290", 500: "#df9a4e", 700: "#a65c12" },
             cream: "#fdfbf3"
           },
           fontFamily: {
@@ -31,8 +42,9 @@
   <link rel="stylesheet" href="/css/site.css">
 </head>
 <body class="bg-cream text-moss-900 font-body">
+  <a class="absolute left-2 -top-40 focus:top-2 z-50 bg-cream text-moss-900 px-4 py-2" href="#main">Skip to content</a>
   {% include "components/header.njk" %}
-  <main>
+  <main id="main" tabindex="-1">
     {{ content | safe }}
   </main>
   {% include "components/footer.njk" %}
