@@ -23,6 +23,10 @@
       totalPrice += qty * Number(input.dataset.price);
     });
 
+    // A changed box is no longer the one that was reserved.
+    var confirmEl = document.getElementById("reserve-confirm");
+    if (confirmEl) confirmEl.classList.add("hidden");
+
     var pct = Math.min(100, (totalWeight / config.capacityLb) * 100);
     var meter = document.getElementById("box-meter");
     var statusEl = document.getElementById("box-status");
